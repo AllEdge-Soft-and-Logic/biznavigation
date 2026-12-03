@@ -132,7 +132,7 @@ async function CustomsClearanceInvoiceDetails() {
                 <td>${invoice.IGSTAmt.toFixed(2)}</td>
                 <td>${invoice.TotalGSTAmt.toFixed(2)}</td>
                 <td>${invoice.GrandTotalAmt.toFixed(2)}</td>
-                <td><button class="btn btn-danger btn-sm delete-btn" onclick="removeRow_cc(this)" disabled><i class="bi bi-trash"></i></button></td>
+                <td><button type="button" class="btn btn-danger btn-sm delete-btn" onclick="removeRow_cc(this)"><i class="bi bi-trash"></i></button></td>
                 <td style="display:none;">${invoice.id}</td>
                 `;
 
@@ -149,6 +149,7 @@ async function CustomsClearanceInvoiceDetails() {
     } catch (err) {
         console.error('Error fetching or locking pending invoices:', err.message);
     } finally {
+        document.getElementById('fetchPendingInvoices').disabled = false;
         hideSpinner();
     }
 }
